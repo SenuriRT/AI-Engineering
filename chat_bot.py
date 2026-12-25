@@ -26,6 +26,8 @@ class ChatBot:
         self.input_tokens = 0
         self.output_tokens = 0
 
+        self.iteration = 0
+
     def trim_messages(self, max_number=4):
         if len(self.messages) < max_number:
             return
@@ -35,6 +37,36 @@ class ChatBot:
 
         trimmed_messages = other_messages[-max_number:]
         self.messages = [*system_messages, *trimmed_messages]
+
+    def summarize_messages(self):
+        if self.iteration % 5 != 0:
+            return
+
+        system_messages = [n for n in self.messages if n['role'] == 'system']
+        other_messages = [n for n in self.messages if n['role'] != 'system']
+
+        early_messages, last_messages = (
+            other_messages[0:5], other_messages[5:])
+
+        response = self.llm.chat.completions.create(
+            model='openai/gpt-oss-20b',
+            messages=[{
+                'role': 'system',
+                        'content': 'Summarize these messages concisely, keeping key facts and decisions.'
+            }, *early_messages
+            ],
+        )
+
+        summarized_message = {
+            'role': 'system',
+            'content': f'''This is a summary of the five early messages:
+            {response.choices[0].message.content}
+            '''
+        }
+
+        self.messages = [*system_messages, summarized_message, *last_messages]
+
+        print('Summarixation is successful')
 
     def bot(self, message):
         self.messages.append({
@@ -68,13 +100,15 @@ class ChatBot:
             'content': response_text,
         })
 
-        self.trim_messages
+        # self.trim_messages
+        self.summarize_messages
 
         return response_text
 
     def chat(self):
         encoding = AutoTokenizer.from_pretrained('meta-llama/Llama-3.1-8B')
         while True:
+            self.iteration += 1
             user_input = input(
                 'Ask something: (type "q" to terminate): ').strip().lower()
 
@@ -84,7 +118,7 @@ class ChatBot:
 
             token_count = len(encoding.encode(user_input))
 
-            if token_count > 10:
+            if token_count > 20:
                 print('Your prompt exceeded the limit. Try shorter one please.')
                 continue
 
