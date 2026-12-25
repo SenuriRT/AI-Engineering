@@ -3,7 +3,6 @@ from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage, AIMessage, HumanMessage
 from langchain.agents import create_agent
 from langchain_tavily import TavilySearch
-
 dotenv.load_dotenv()
 
 search_tool = TavilySearch(max_results=1)
