@@ -6,6 +6,8 @@ name = "pypi"
 [packages]
 tiktoken = "*"
 transformers = "*"
+torch = "*"
+sentence-transformers = "*"
 
 [dev-packages]
 
