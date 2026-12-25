@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "8b8f0b9a9111fae993c736b6667cbc5efcb315d76053df5f260d1172fcad58ad"
+            "sha256": "960906a3c7175e903b0953d62bad34e4a221b54c0f8e4faa73476b7d3bd9bb05"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -702,6 +702,14 @@
             "markers": "python_version >= '3.10'",
             "version": "==1.76.0"
         },
+        "groq": {
+            "hashes": [
+                "sha256:cb1518f823423d4e52445859eb7d2918a927794cec12f8d5e50d9161e3690fc8",
+                "sha256:d582dbb3f071b92ca339baba83af9f57ba6f46a51c34b04565d7cb9badb2785b"
+            ],
+            "markers": "python_version >= '3.10'",
+            "version": "==1.7.0"
+        },
         "grpcio": {
             "hashes": [
                 "sha256:03f18d302bfaa3b589628e3b739c1a97f9f2f1f8e1c9849afdd957b9625e1e13",
@@ -1121,6 +1129,15 @@
             "markers": "python_full_version >= '3.11.0' and python_full_version < '4.0.0'",
             "version": "==1.9.6"
         },
+        "langchain-groq": {
+            "hashes": [
+                "sha256:0ce10a14be647bf7d1c1c66348c8d7124a8ab6857cc6d65e4984fed7b2215752",
+                "sha256:c279273547baf192c32013ea66f2da69ef6469e30b147483999911ff1ba5bf77"
+            ],
+            "index": "pypi",
+            "markers": "python_full_version >= '3.11.0' and python_full_version < '4.0.0'",
+            "version": "==1.2.1"
+        },
         "langchain-huggingface": {
             "hashes": [
                 "sha256:2944be5f2de653944565b6696d4c1bb72b8b8c54f12fc531c0896637d941de23",
@@ -1137,6 +1154,15 @@
             ],
             "markers": "python_full_version >= '3.10.0' and python_full_version < '4.0.0'",
             "version": "==0.0.22"
+        },
+        "langchain-tavily": {
+            "hashes": [
+                "sha256:cd7859ae1a6ce79236580ef67072ff5fc43c7ded94e7eac38ff04209ca85a320",
+                "sha256:dccf3ad1c50e2cb2a89bec11727555805c9df8abd42c1f3ad42ccad86e28aa44"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.10' and python_version < '4.0'",
+            "version": "==0.2.18"
         },
         "langchain-text-splitters": {
             "hashes": [
