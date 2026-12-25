@@ -26,6 +26,16 @@ class ChatBot:
         self.input_tokens = 0
         self.output_tokens = 0
 
+    def trim_messages(self, max_number=4):
+        if len(self.messages) < max_number:
+            return
+
+        system_messages = [n for n in self.messages if n['role'] == 'system']
+        other_messages = [n for n in self.messages if n['role'] != 'system']
+
+        trimmed_messages = other_messages[-max_number:]
+        self.messages = [*system_messages, *trimmed_messages]
+
     def bot(self, message):
         self.messages.append({
             'role': 'user',
@@ -58,6 +68,8 @@ class ChatBot:
             'content': response_text,
         })
 
+        self.trim_messages
+
         return response_text
 
     def chat(self):
@@ -76,7 +88,7 @@ class ChatBot:
                 print('Your prompt exceeded the limit. Try shorter one please.')
                 continue
 
-            if self.total_tokens > 300:
+            if self.total_tokens > 3000:
                 print('Unfortunately, you exceeded the total token limit for today')
                 break
 
